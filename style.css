@@ -158,7 +158,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* Grille des projets : chaque tuile mène à la page du projet */
 .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 32px; }
 
-.tuile { display: block; color: var(--texte); }
+.tuile { display: block; color: var(--texte); scroll-margin-top: 76px; }
 .tuile:hover { text-decoration: none; }
 .tuile-large { grid-column: 1 / -1; }
 
@@ -288,7 +288,8 @@ figcaption { margin-top: 10px; font-size: 14px; color: var(--discret); text-alig
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.cascade-active .visible {
+/* :is() donne à cette règle plus de poids que celles du dessus, sinon les éléments restent cachés */
+.cascade-active :is(.tuile, .savoir-faire li, .icones li, .bloc figure).visible {
   opacity: 1;
   transform: none;
 }
