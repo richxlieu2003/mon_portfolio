@@ -56,11 +56,13 @@
   <section class="bloc">
     <h2>Ce que j'ai construit</h2>
 <h3>Un score qui s'explique</h3>
-<p>Le CV (PDF ou Word) est comparé à l'offre sur quatre critères pondérés. Le score vient toujours avec la justification de chaque critère, les points forts, les écarts et des conseils. Le même CV de développeur obtient 62 % pour un poste Fullstack et 14 % pour un poste de comptable.</p>
+<p>Le CV (PDF, Word ou image) est comparé à l'offre sur quatre critères pondérés. Le score vient toujours avec la justification de chaque critère, les points forts, les écarts et des conseils. Le même CV de développeur obtient 62 % pour un poste Fullstack et 14 % pour un poste de comptable.</p>
 <p>Un CV déposé deux fois est reconnu, même renommé ou réexporté de Word en PDF : le texte est comparé, et au-delà de 95 % d'identique, CVBoost renvoie vers les résultats déjà calculés.</p>
+<h3>Les CV faits sur Canva ou scannés</h3>
+<p>Beaucoup de candidats font leur CV sur Canva ou le prennent en photo : le PDF ne contient alors aucun texte. CVBoost convertit les trois premières pages en images et les fait recopier par le modèle, avec la consigne de lire fidèlement sans rien ajouter. Les PNG et JPG sont acceptés au dépôt, après contrôle du format et de la taille de l'image.</p>
 <figure>
   <img src="../captures/details/cvboost-offres.jpg" alt="Page des offres d'emploi de CVBoost" width="1440" height="900" loading="lazy">
-  <figcaption>Les offres collectées, classées selon le CV du candidat.</figcaption>
+  <figcaption>Les offres ouvertes, mises à jour chaque nuit.</figcaption>
 </figure>
 <h3>Des offres collectées en RDC</h3>
 <p>Un pipeline de données récupère chaque nuit des offres sur mediacongo.net, ReliefWeb et python.org/jobs. Le robot respecte le robots.txt de chaque site, attend 10 secondes entre deux requêtes sur mediacongo et ne collecte pas les coordonnées des recruteurs. J'ai écarté emploi.cd, dont les conditions d'utilisation interdisent les robots.</p>
@@ -69,6 +71,9 @@
   <img src="../captures/details/cvboost-marche.jpg" alt="Page du marché de l'emploi de CVBoost" width="1440" height="900" loading="lazy">
   <figcaption>Ce que recherchent les recruteurs en RDC, calculé sur les offres collectées.</figcaption>
 </figure>
+<h3>Vos offres, classées dès le dépôt</h3>
+<p>Dès que le CV est déposé, un seul appel au modèle lit le profil du candidat et note chaque offre ouverte sur 100, avec la raison en une phrase. Le candidat voit tout de suite les offres les plus proches de son profil, et les moins proches sont repliées. Le classement est enregistré avec le CV et refait seulement quand le CV ou les offres changent.</p>
+<p>Si l'IA ne répond pas (clé, quota ou panne), une estimation par mots-clés prend le relais, et l'IA est retentée plus tard.</p>
 <h3>L'entretien, à l'écrit ou à l'oral</h3>
 <p>Le recruteur IA pose ses questions par écrit, ou à voix haute avec GPT Live, en WebRTC dans le navigateur (15 minutes au maximum). À la fin : une évaluation, des réponses modèles, une lettre de motivation en Word et un rapport PDF.</p>
 <h3>Le lingala</h3>
