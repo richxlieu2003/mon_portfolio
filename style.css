@@ -264,16 +264,31 @@ img { display: block; max-width: 100%; height: auto; }
 .signature { font-size: 13px; color: var(--discret); margin: 80px 0 0; }
 
 /* Pages projet */
-.intro-projet { padding: 72px var(--marge) 56px; text-align: center; }
-.intro-projet .accroche { margin: 0 auto; max-width: 760px; }
-.intro-projet .actions { justify-content: center; }
+/* Pages projet : tout est aligné sur la même marge gauche que l'accueil */
+.intro-projet { padding: 64px var(--marge) 48px; }
+.intro-projet h1 { margin-bottom: 20px; }
+.intro-projet .accroche { max-width: 760px; }
+.intro-projet .actions { margin-top: 32px; }
 
 .retour { margin: 0 0 20px; font-size: 15px; }
 
-.capture-principale { max-width: var(--largeur); margin: 0 auto; padding: 0 24px; }
-.capture img { width: 100%; border-radius: 18px; box-shadow: 0 0 0 1px var(--contour-image); }
+/* La fiche du projet : ce qu'un recruteur cherche d'un coup d'œil */
+.fiche {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 32px;
+  max-width: 920px;
+  margin: 36px 0 0;
+}
+.fiche div { padding-top: 12px; border-top: 1px solid var(--trait); }
+.fiche dt { font-family: var(--police-mono); font-size: 13px; color: var(--discret); }
+.fiche dd { margin: 4px 0 12px; color: var(--encre); font-size: 16px; }
 
-.page-projet { max-width: 760px; margin: 0 auto; padding: 24px 24px 40px; }
+.capture-principale { padding: 0 var(--marge); }
+.capture img { width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--contour-image); }
+
+.page-projet { padding: 24px var(--marge) 40px; }
+.page-projet > * { max-width: 760px; }
 
 .bloc { padding: 56px 0 0; }
 .bloc h2 { font-size: 40px; margin-bottom: 20px; }
@@ -288,15 +303,19 @@ img { display: block; max-width: 100%; height: auto; }
 .bloc figure { margin: 32px 0 40px; }
 .bloc figure img { width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--contour-image); }
 
-figcaption { margin-top: 10px; font-size: 14px; color: var(--discret); text-align: center; }
+figcaption { margin-top: 10px; font-size: 14px; color: var(--discret); }
 
 .bloc table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 16px; }
 .bloc th, .bloc td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--trait); vertical-align: top; }
 .bloc th { color: var(--encre); font-weight: 700; }
 .bloc td:last-child { color: var(--encre); font-family: var(--police-mono); font-size: 14px; }
 
-.suivant { text-align: center; padding: 48px 24px 96px; }
-.suivant a { font-size: 21px; font-weight: 700; }
+.suivant { padding: 48px var(--marge) 96px; }
+.suivant a { display: block; max-width: 760px; padding-top: 24px; border-top: 1px solid var(--trait); }
+.suivant a:hover { text-decoration: none; }
+.suivant-etiquette { display: block; font-family: var(--police-mono); font-size: 13px; color: var(--discret); margin-bottom: 6px; }
+.suivant-nom { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; color: var(--encre); }
+.suivant a:hover .suivant-nom { color: var(--lien); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -326,5 +345,6 @@ figcaption { margin-top: 10px; font-size: 14px; color: var(--discret); text-alig
   .contacts dd { font-size: 19px; }
   .intro-projet { padding: 48px 24px 40px; }
   .bloc h2 { font-size: 30px; }
+  .suivant-nom { font-size: 26px; }
   .bloc table { font-size: 15px; }
 }
