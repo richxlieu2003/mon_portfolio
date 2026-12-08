@@ -23,19 +23,19 @@ body.bureau {
 .fond-postits {
   position: absolute;
   inset: 0;
-  filter: blur(1.5px);
-  opacity: 0.92;
+  filter: blur(0.6px);
+  opacity: 0.95;
   pointer-events: none;
 }
 
 .postit {
   position: absolute;
-  width: 190px;
-  min-height: 160px;
+  width: 176px;
+  min-height: 150px;
   margin: 0;
-  padding: 26px 18px 18px;
+  padding: 24px 16px 16px;
   font-family: "Marker Felt", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1.3;
   color: #2b2a1c;
   background: #f5df78;
@@ -58,15 +58,21 @@ body.bureau {
   transform: rotate(-2deg);
 }
 
-/* Placement à la main, loin de la colonne d'icônes */
-.postit:nth-child(1) { left: 19%; top: 6%; --r: -4deg; }
-.postit:nth-child(2) { left: 38%; top: 3%; --r: 3deg; }
-.postit:nth-child(3) { left: 62%; top: 7%; --r: -2deg; }
-.postit:nth-child(4) { left: 83%; top: 26%; --r: 5deg; }
-.postit:nth-child(5) { left: 21%; top: 44%; --r: 2deg; }
-.postit:nth-child(6) { left: 49%; top: 37%; --r: -5deg; }
-.postit:nth-child(7) { left: 72%; top: 62%; --r: -3deg; }
-.postit:nth-child(8) { left: 37%; top: 70%; --r: 4deg; }
+/* Placement à la main, en trois rangées, loin de la colonne d'icônes */
+.postit:nth-child(1) { left: 19%; top: 4%; --r: -4deg; }
+.postit:nth-child(2) { left: 36%; top: 2%; --r: 3deg; }
+.postit:nth-child(3) { left: 53%; top: 5%; --r: -2deg; }
+.postit:nth-child(4) { left: 70%; top: 3%; --r: 4deg; }
+.postit:nth-child(5) { left: 85%; top: 7%; --r: -3deg; }
+.postit:nth-child(6) { left: 24%; top: 35%; --r: 2deg; }
+.postit:nth-child(7) { left: 42%; top: 33%; --r: -5deg; }
+.postit:nth-child(8) { left: 60%; top: 37%; --r: 3deg; }
+.postit:nth-child(9) { left: 78%; top: 34%; --r: -2deg; }
+.postit:nth-child(10) { left: 19%; top: 66%; --r: 3deg; }
+.postit:nth-child(11) { left: 36%; top: 68%; --r: -3deg; }
+.postit:nth-child(12) { left: 53%; top: 64%; --r: 5deg; }
+.postit:nth-child(13) { left: 70%; top: 69%; --r: -4deg; }
+.postit:nth-child(14) { left: 85%; top: 63%; --r: 2deg; }
 
 .sans-js {
   position: relative;
@@ -390,13 +396,15 @@ body.bureau {
 @media (max-width: 700px) {
   .ecran { overflow-y: auto; }
 
-  /* Sur téléphone, quatre post-it sous les icônes */
-  .postit { width: 150px; min-height: 120px; padding: 22px 14px 14px; font-size: 15px; }
-  .postit:nth-child(n+5) { display: none; }
-  .postit:nth-child(1) { left: 6%; top: 46%; }
-  .postit:nth-child(2) { left: 52%; top: 50%; }
-  .postit:nth-child(3) { left: 8%; top: 70%; }
-  .postit:nth-child(4) { left: 54%; top: 74%; }
+  /* Sur téléphone, six post-it sous les icônes */
+  .postit { width: 148px; min-height: 108px; padding: 20px 12px 12px; font-size: 14px; }
+  .postit:nth-child(n+7) { display: none; }
+  .postit:nth-child(1) { left: 5%; top: 46%; }
+  .postit:nth-child(2) { left: 53%; top: 48%; }
+  .postit:nth-child(3) { left: 7%; top: 62%; }
+  .postit:nth-child(4) { left: 55%; top: 64%; }
+  .postit:nth-child(5) { left: 5%; top: 78%; }
+  .postit:nth-child(6) { left: 53%; top: 80%; }
 
   .icones-bureau {
     position: relative;
