@@ -13,18 +13,11 @@
 </head>
 <body class="bureau">
 
-<header class="barre-bureau">
-  <p class="qui"><strong>Richelieu Banide</strong> <span>développeur IA à Kinshasa</span></p>
-  <nav class="barre-actions" aria-label="Accès rapides">
-    <a href="simple.html#contact" data-fenetre="contact">Contact</a>
-    <a class="version-simple" href="simple.html">Version simple</a>
-    <p class="heure" aria-label="Heure à Kinshasa"><span>Kinshasa</span> <time></time></p>
-    <button class="bouton-theme" type="button" aria-label="Changer de thème">
-        <svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        <svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
-  </nav>
-</header>
+<div class="demarrage" hidden>
+  <p class="demarrage-logo" aria-hidden="true">RB</p>
+  <p class="demarrage-texte">Démarrage de la session de Richelieu</p>
+  <div class="demarrage-barre"><span></span></div>
+</div>
 
 <main class="ecran">
   <noscript><p class="sans-js">Ce bureau a besoin de JavaScript. <a href="simple.html">Ouvrir la version simple du portfolio</a>.</p></noscript>
@@ -45,7 +38,7 @@
 
   <div class="fenetres">
     <section class="fenetre fenetre-accueil" id="fenetre-accueil" role="dialog" aria-labelledby="titre-accueil" hidden>
-      <header class="fenetre-barre"><h2 id="titre-accueil">Bienvenue</h2><button class="fermer" type="button" aria-label="Fermer la fenêtre d'accueil"></button></header>
+      <header class="fenetre-barre"><h2 id="titre-accueil">Bienvenue</h2><span class="fenetre-boutons"><button class="reduire" type="button" aria-label="Réduire la fenêtre d'accueil"></button><button class="agrandir" type="button" aria-label="Agrandir la fenêtre d'accueil"></button><button class="fermer" type="button" aria-label="Fermer la fenêtre d'accueil"></button></span></header>
       <div class="fenetre-contenu">
         <h1>Richelieu Banide</h1>
         <p class="accroche">Je suis développeur IA junior à Kinshasa. Je construis des applications web qui servent à des gens d'ici. Chaque icône de ce bureau ouvre un de mes projets.</p>
@@ -57,7 +50,7 @@
     </section>
 
     <section class="fenetre fenetre-projet" id="fenetre-cvboost" role="dialog" aria-labelledby="titre-cvboost" hidden>
-      <header class="fenetre-barre"><h2 id="titre-cvboost">CVBoost</h2><button class="fermer" type="button" aria-label="Fermer CVBoost"></button></header>
+      <header class="fenetre-barre"><h2 id="titre-cvboost">CVBoost</h2><span class="fenetre-boutons"><button class="reduire" type="button" aria-label="Réduire CVBoost"></button><button class="agrandir" type="button" aria-label="Agrandir CVBoost"></button><button class="fermer" type="button" aria-label="Fermer CVBoost"></button></span></header>
       <div class="fenetre-contenu">
         <img src="captures/cvboost.jpg" alt="" width="1440" height="900" loading="lazy">
         <p>Analyse de CV, offres d'emploi collectées en RDC et entretien avec un recruteur IA, en français et en lingala.</p>
@@ -70,7 +63,7 @@
       </div>
     </section>
     <section class="fenetre fenetre-projet" id="fenetre-botala" role="dialog" aria-labelledby="titre-botala" hidden>
-      <header class="fenetre-barre"><h2 id="titre-botala">Botala</h2><button class="fermer" type="button" aria-label="Fermer Botala"></button></header>
+      <header class="fenetre-barre"><h2 id="titre-botala">Botala</h2><span class="fenetre-boutons"><button class="reduire" type="button" aria-label="Réduire Botala"></button><button class="agrandir" type="button" aria-label="Agrandir Botala"></button><button class="fermer" type="button" aria-label="Fermer Botala"></button></span></header>
       <div class="fenetre-contenu">
         <img src="captures/botala-finance.jpg" alt="" width="1440" height="900" loading="lazy">
         <p>La trésorerie d'une entreprise en dollars et en francs congolais, avec validation des dépenses et une application iPhone.</p>
@@ -82,7 +75,7 @@
       </div>
     </section>
     <section class="fenetre fenetre-projet" id="fenetre-your-event" role="dialog" aria-labelledby="titre-your-event" hidden>
-      <header class="fenetre-barre"><h2 id="titre-your-event">Your Event</h2><button class="fermer" type="button" aria-label="Fermer Your Event"></button></header>
+      <header class="fenetre-barre"><h2 id="titre-your-event">Your Event</h2><span class="fenetre-boutons"><button class="reduire" type="button" aria-label="Réduire Your Event"></button><button class="agrandir" type="button" aria-label="Agrandir Your Event"></button><button class="fermer" type="button" aria-label="Fermer Your Event"></button></span></header>
       <div class="fenetre-contenu">
         <img src="captures/your-event.jpg" alt="" width="1440" height="900" loading="lazy">
         <p>La billetterie d'un tournoi de football à Kinshasa : billets avec QR code, espace organisateur et pronostics.</p>
@@ -95,7 +88,7 @@
       </div>
     </section>
     <section class="fenetre fenetre-projet" id="fenetre-bantu-moto" role="dialog" aria-labelledby="titre-bantu-moto" hidden>
-      <header class="fenetre-barre"><h2 id="titre-bantu-moto">Bantu Moto École</h2><button class="fermer" type="button" aria-label="Fermer Bantu Moto École"></button></header>
+      <header class="fenetre-barre"><h2 id="titre-bantu-moto">Bantu Moto École</h2><span class="fenetre-boutons"><button class="reduire" type="button" aria-label="Réduire Bantu Moto École"></button><button class="agrandir" type="button" aria-label="Agrandir Bantu Moto École"></button><button class="fermer" type="button" aria-label="Fermer Bantu Moto École"></button></span></header>
       <div class="fenetre-contenu">
         <img src="captures/bme2.jpg" alt="" width="1440" height="900" loading="lazy">
         <p>Inscriptions, réservation des leçons et paiements Mobile Money pour une nouvelle moto-école.</p>
@@ -106,7 +99,7 @@
       </div>
     </section>
     <section class="fenetre fenetre-projet" id="fenetre-ia-drh" role="dialog" aria-labelledby="titre-ia-drh" hidden>
-      <header class="fenetre-barre"><h2 id="titre-ia-drh">IA DRH</h2><button class="fermer" type="button" aria-label="Fermer IA DRH"></button></header>
+      <header class="fenetre-barre"><h2 id="titre-ia-drh">IA DRH</h2><span class="fenetre-boutons"><button class="reduire" type="button" aria-label="Réduire IA DRH"></button><button class="agrandir" type="button" aria-label="Agrandir IA DRH"></button><button class="fermer" type="button" aria-label="Fermer IA DRH"></button></span></header>
       <div class="fenetre-contenu">
         <img src="captures/ia-drh.jpg" alt="" width="1440" height="900" loading="lazy">
         <p>Un recruteur virtuel qui fait passer l'entretien à voix haute, puis rend une évaluation.</p>
@@ -117,7 +110,7 @@
       </div>
     </section>
     <section class="fenetre fenetre-projet" id="fenetre-yetu" role="dialog" aria-labelledby="titre-yetu" hidden>
-      <header class="fenetre-barre"><h2 id="titre-yetu">Yetu Africa</h2><button class="fermer" type="button" aria-label="Fermer Yetu Africa"></button></header>
+      <header class="fenetre-barre"><h2 id="titre-yetu">Yetu Africa</h2><span class="fenetre-boutons"><button class="reduire" type="button" aria-label="Réduire Yetu Africa"></button><button class="agrandir" type="button" aria-label="Agrandir Yetu Africa"></button><button class="fermer" type="button" aria-label="Fermer Yetu Africa"></button></span></header>
       <div class="fenetre-contenu">
         <img src="captures/yetu.jpg" alt="" width="1440" height="900" loading="lazy">
         <p>Le prototype d'une place de marché pour les créateurs africains, avec espaces vendeur et administrateur.</p>
@@ -129,7 +122,7 @@
     </section>
 
     <section class="fenetre fenetre-texte" id="fenetre-en-ce-moment" role="dialog" aria-labelledby="titre-en-ce-moment" hidden>
-      <header class="fenetre-barre"><h2 id="titre-en-ce-moment">En ce moment</h2><button class="fermer" type="button" aria-label="Fermer En ce moment"></button></header>
+      <header class="fenetre-barre"><h2 id="titre-en-ce-moment">En ce moment</h2><span class="fenetre-boutons"><button class="reduire" type="button" aria-label="Réduire En ce moment"></button><button class="agrandir" type="button" aria-label="Agrandir En ce moment"></button><button class="fermer" type="button" aria-label="Fermer En ce moment"></button></span></header>
       <div class="fenetre-contenu">
         <div class="en-cours">
       <article>
@@ -154,7 +147,7 @@
     </section>
 
     <section class="fenetre fenetre-texte" id="fenetre-a-propos" role="dialog" aria-labelledby="titre-a-propos" hidden>
-      <header class="fenetre-barre"><h2 id="titre-a-propos">À propos.txt</h2><button class="fermer" type="button" aria-label="Fermer À propos"></button></header>
+      <header class="fenetre-barre"><h2 id="titre-a-propos">À propos.txt</h2><span class="fenetre-boutons"><button class="reduire" type="button" aria-label="Réduire À propos"></button><button class="agrandir" type="button" aria-label="Agrandir À propos"></button><button class="fermer" type="button" aria-label="Fermer À propos"></button></span></header>
       <div class="fenetre-contenu">
         <p>J'ai suivi la formation de développeur IA de Kadea Academy, à Kinshasa. CVBoost, mon projet de fin de formation, m'a fait passer par toutes les étapes d'un produit : collecter des données, entraîner un modèle, écrire une API, tester, mettre en ligne. Je l'ai présenté au jury de Kadea Academy et j'ai réussi ma soutenance.</p>
         <p>Je travaille surtout en Python, avec Flask et FastAPI, les API d'OpenAI et de Claude, et les modèles de Hugging Face. Pour Botala, j'ai aussi écrit une application iPhone en SwiftUI.</p>
@@ -171,7 +164,7 @@
     </section>
 
     <section class="fenetre fenetre-texte" id="fenetre-contact" role="dialog" aria-labelledby="titre-contact" hidden>
-      <header class="fenetre-barre"><h2 id="titre-contact">Contact</h2><button class="fermer" type="button" aria-label="Fermer Contact"></button></header>
+      <header class="fenetre-barre"><h2 id="titre-contact">Contact</h2><span class="fenetre-boutons"><button class="reduire" type="button" aria-label="Réduire Contact"></button><button class="agrandir" type="button" aria-label="Agrandir Contact"></button><button class="fermer" type="button" aria-label="Fermer Contact"></button></span></header>
       <div class="fenetre-contenu">
         <p>Je réponds au téléphone, sur WhatsApp et par e-mail.</p>
         <dl class="contacts">
@@ -185,6 +178,47 @@
     </section>
   </div>
 </main>
+
+<div class="menu-demarrer" id="menu-demarrer" hidden>
+  <div class="menu-profil">
+    <img src="photo.jpg" alt="" width="675" height="900">
+    <p><strong>Richelieu Banide</strong><span>Développeur IA à Kinshasa</span></p>
+  </div>
+  <p class="menu-titre">Projets</p>
+  <ul class="menu-liste">
+    <li><a href="projets/cvboost.html" data-fenetre="cvboost">CVBoost</a></li>
+    <li><a href="projets/botala.html" data-fenetre="botala">Botala</a></li>
+    <li><a href="projets/your-event.html" data-fenetre="your-event">Your Event</a></li>
+    <li><a href="projets/bantu-moto-ecole.html" data-fenetre="bantu-moto">Bantu Moto École</a></li>
+    <li><a href="projets/ia-drh.html" data-fenetre="ia-drh">IA DRH</a></li>
+    <li><a href="projets/yetu-africa.html" data-fenetre="yetu">Yetu Africa</a></li>
+    <li><a href="simple.html#en-ce-moment" data-fenetre="en-ce-moment">En ce moment</a></li>
+  </ul>
+  <p class="menu-titre">Moi</p>
+  <ul class="menu-liste">
+    <li><a href="simple.html#a-propos" data-fenetre="a-propos">À propos</a></li>
+    <li><a href="simple.html#contact" data-fenetre="contact">Contact</a></li>
+    <li><a href="https://github.com/richxlieu2003">GitHub</a></li>
+    <li><a href="simple.html">Version simple du portfolio</a></li>
+  </ul>
+</div>
+
+<footer class="barre-taches">
+  <button class="demarrer" type="button" aria-expanded="false" aria-controls="menu-demarrer"><span class="demarrer-logo" aria-hidden="true">RB</span><span class="demarrer-texte">Démarrer</span></button>
+  <div class="taches" aria-label="Fenêtres ouvertes"></div>
+  <nav class="epingles" aria-label="Accès rapides">
+    <a href="simple.html#contact" data-fenetre="contact">Contact</a>
+    <a class="version-simple" href="simple.html">Version simple</a>
+  </nav>
+  <div class="zone-systeme">
+    <button class="bouton-theme" type="button" aria-label="Changer de thème">
+        <svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    <span class="wifi" title="Connecté"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></span>
+    <p class="heure" title="Heure de Kinshasa"><time></time><span class="date"></span></p>
+  </div>
+</footer>
 
 </body>
 </html>
