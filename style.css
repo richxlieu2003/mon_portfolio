@@ -112,70 +112,121 @@ img { display: block; max-width: 100%; height: auto; }
 .bouton-theme .soleil, [data-theme="sombre"] .bouton-theme .lune { display: none; }
 [data-theme="sombre"] .bouton-theme .soleil { display: block; }
 
-/* En-tête de l'accueil */
-.intro { padding: 96px var(--marge) 112px; text-align: center; }
+/* En-tête de l'accueil : le texte à gauche, la photo en portrait à droite */
+.intro { padding: 96px var(--marge) 112px; }
 
-.photo {
-  width: 168px;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: center 38%;
-  border-radius: 50%;
-  margin: 0 auto 32px;
+.intro-accueil {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 64px;
+  align-items: end;
 }
 
-.accroche { font-size: 24px; line-height: 1.4; color: var(--encre); max-width: 760px; margin: 0 auto 16px; }
+.photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--contour-image);
+}
 
-.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 32px 0 0; }
+.accroche { font-size: 22px; line-height: 1.45; color: var(--encre); max-width: 680px; margin: 0; }
 
-/* Bouton principal en vert plein ; le second en contour, qui se remplit d'encre au survol */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 0; }
+
+/* Pilules reprises de Botala : le texte, puis une pastille ronde avec l'icône de l'action.
+   Le bouton principal est vert plein, le second en contour. */
 .pilule {
-  display: inline-block;
-  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 10px 24px;
   border-radius: 999px;
   background: var(--accent);
   color: var(--sur-accent);
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .pilule:hover { background: var(--accent-survol); text-decoration: none; }
+.pilule:has(.pastille) { padding: 6px 6px 6px 22px; }
+
+.pastille {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #007a52;
+  transition: transform 0.2s ease;
+}
+.pastille svg { width: 16px; height: 16px; }
+.pilule:hover .pastille { transform: translateX(3px); }
 
 .pilule-claire { background: transparent; color: var(--encre); box-shadow: inset 0 0 0 1.5px var(--trait); }
-.pilule-claire:hover { background: var(--encre); color: var(--fond); box-shadow: inset 0 0 0 1.5px var(--encre); }
+.pilule-claire:hover { background: transparent; box-shadow: inset 0 0 0 1.5px var(--encre); }
+.pilule-claire .pastille { background: var(--fond-section); color: var(--encre); }
 
 .note { font-size: 14px; color: var(--discret); margin: 12px 0 0; }
 
 /* Sections de l'accueil */
 .section { padding: 112px var(--marge); scroll-margin-top: 52px; }
 .section-grise { background: var(--fond-section); }
-.section > h2 { text-align: center; margin-bottom: 40px; }
-#projets > h2 { margin-bottom: 20px; }
+.section > h2 { margin-bottom: 40px; }
+#projets > h2 { margin-bottom: 16px; }
 
-.chapeau { font-size: 21px; text-align: center; max-width: 640px; margin: 0 auto 56px; }
+.chapeau { font-size: 20px; max-width: 640px; margin: 0 0 64px; }
 
-/* Grille des projets : chaque tuile mène à la page du projet */
-.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 32px; }
+/* Les trois projets principaux : capture et texte côte à côte, en alternant les côtés */
+.vedettes { display: grid; gap: 80px; }
 
-.tuile { display: block; color: var(--texte); scroll-margin-top: 76px; }
-.tuile:hover { text-decoration: none; }
-.tuile-large { grid-column: 1 / -1; }
-
-.tuile img {
-  width: 100%;
-  border-radius: 18px;
-  box-shadow: 0 0 0 1px var(--contour-image);
-  margin-bottom: 20px;
-  transition: transform 0.25s ease;
+.vedette {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 48px;
+  align-items: center;
+  color: var(--texte);
+  scroll-margin-top: 76px;
 }
-.tuile:hover img { transform: scale(1.015); }
-.tuile:hover h3 { color: var(--lien); }
+.vedette:hover { text-decoration: none; }
+.vedette:nth-child(even) img { order: 2; }
 
-.tuile h3 { font-size: 28px; margin-bottom: 8px; }
-.tuile-large h3 { font-size: 40px; }
-.tuile p { margin: 0; }
-.tuile-large p:not(.meta) { font-size: 21px; max-width: 760px; }
-.tuile .meta { margin-top: 8px; }
+.vedette img {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--contour-image);
+}
+
+.vedette h3 { font-size: 36px; margin-bottom: 12px; }
+.vedette:hover h3 { color: var(--lien); }
+.vedette p { margin: 0 0 12px; }
+.vedette .etat { color: var(--encre); font-weight: 500; }
+.vedette .meta { margin: 0; }
+
+/* Les autres projets, en liste : nom, une ligne, outils */
+.titre-autres { font-size: 24px; margin: 112px 0 8px; }
+
+.autres { list-style: none; margin: 0; padding: 0; }
+.autres li { border-bottom: 1px solid var(--trait); }
+
+.autres a {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 180px;
+  gap: 24px;
+  align-items: baseline;
+  padding: 22px 0;
+  color: var(--texte);
+  scroll-margin-top: 76px;
+}
+.autres a:hover { text-decoration: none; }
+.autre-nom { color: var(--encre); font-weight: 700; font-size: 19px; }
+.autres a:hover .autre-nom { color: var(--lien); }
+.autres .meta { text-align: right; }
 
 .meta { font-family: var(--police-mono); font-size: 13px; color: var(--discret); }
 
@@ -188,31 +239,34 @@ img { display: block; max-width: 100%; height: auto; }
 .savoir-faire li { margin-bottom: 12px; }
 
 /* En ce moment */
-.en-cours { max-width: 760px; margin: 0 auto; }
+.en-cours { max-width: 680px; }
 .en-cours h3 { font-size: 28px; }
 .en-cours p { margin: 0 0 16px; }
+/* « Où j'en suis » est une phrase : elle reste dans la police du texte */
+.en-cours .meta { font-family: var(--police); font-size: 15px; }
 
-/* Pied de page */
-.fin { padding: 112px var(--marge) 48px; text-align: center; border-top: 1px solid var(--trait); scroll-margin-top: 52px; }
-.fin > p { font-size: 21px; margin: 16px 0 0; }
+/* Pied de page : les contacts écrits en clair, à recopier ou à toucher */
+.fin { padding: 112px var(--marge) 48px; border-top: 1px solid var(--trait); scroll-margin-top: 52px; }
+.fin > p { font-size: 20px; margin: 16px 0 0; }
 
-.icones { list-style: none; padding: 0; margin: 48px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 48px; }
-
-.icones a { display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--encre); font-size: 15px; }
-.icones a:hover { text-decoration: none; }
-
-.icones svg {
-  width: 56px; height: 56px; padding: 15px; border-radius: 50%;
-  background: var(--encre); color: var(--fond);
-  transition: background-color 0.15s ease, color 0.15s ease;
+.contacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 48px;
+  margin: 48px 0 0;
 }
-.icones a:hover svg { background: var(--accent); color: var(--sur-accent); }
+.contacts div { padding: 20px 0; border-top: 1px solid var(--trait); }
+.contacts dt { font-family: var(--police-mono); font-size: 13px; color: var(--discret); margin-bottom: 6px; }
+.contacts dd { margin: 0; font-size: 22px; font-weight: 500; overflow-wrap: anywhere; }
+.contacts a { color: var(--encre); }
+.contacts a:hover { color: var(--lien); text-decoration: none; }
 
 .signature { font-size: 13px; color: var(--discret); margin: 80px 0 0; }
 
 /* Pages projet */
-.intro-projet { padding: 72px var(--marge) 56px; }
-.intro-projet .accroche { margin-bottom: 0; }
+.intro-projet { padding: 72px var(--marge) 56px; text-align: center; }
+.intro-projet .accroche { margin: 0 auto; max-width: 760px; }
+.intro-projet .actions { justify-content: center; }
 
 .retour { margin: 0 0 20px; font-size: 15px; }
 
@@ -246,24 +300,30 @@ figcaption { margin-top: 10px; font-size: 14px; color: var(--discret); text-alig
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .tuile img { transition: none; }
+  .pastille { transition: none; }
 }
 
 @media (max-width: 860px) {
   .barre nav { display: none; }
-  .intro { padding: 64px 24px 80px; }
-  .photo { width: 128px; }
-  h1 { font-size: 48px; }
+  .intro { padding: 56px 24px 72px; }
+  .intro-accueil { grid-template-columns: 1fr; gap: 32px; }
+  .photo { width: 136px; order: -1; }
+  h1 { font-size: 48px; margin-bottom: 20px; }
   h2 { font-size: 40px; }
-  .accroche { font-size: 20px; }
+  .accroche { font-size: 19px; }
   .section { padding: 80px 24px; }
-  .chapeau { font-size: 19px; margin-bottom: 40px; }
-  .grille { grid-template-columns: 1fr; gap: 48px; }
-  .tuile h3, .tuile-large h3 { font-size: 26px; }
-  .tuile-large p:not(.meta) { font-size: 17px; }
+  .chapeau { font-size: 18px; margin-bottom: 48px; }
+  .vedettes { gap: 56px; }
+  .vedette { grid-template-columns: 1fr; gap: 20px; }
+  .vedette:nth-child(even) img { order: 0; }
+  .vedette h3 { font-size: 28px; }
+  .titre-autres { margin-top: 72px; }
+  .autres a { grid-template-columns: 1fr; gap: 6px; }
+  .autres .meta { text-align: left; }
   .deux-colonnes { grid-template-columns: 1fr; gap: 32px; }
   .fin { padding: 80px 24px 40px; }
-  .icones { gap: 28px 32px; }
+  .contacts { grid-template-columns: 1fr; }
+  .contacts dd { font-size: 19px; }
   .intro-projet { padding: 48px 24px 40px; }
   .bloc h2 { font-size: 30px; }
   .bloc table { font-size: 15px; }
