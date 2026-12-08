@@ -1,38 +1,41 @@
-/* Direction inspirée d'Apple : grands titres, beaucoup d'espace, sections blanches et gris clair.
-   Le mode sombre est neutre, noir et gris, comme sur apple.com. */
+/* Une seule couleur d'accent, le vert de Botala, réservée aux actions et aux liens.
+   Les gris sont teintés de ce vert, en clair comme en sombre. */
+@font-face {
+  font-family: "Satoshi";
+  src: url("polices/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
 :root {
-  --fond: #ffffff;
-  --fond-gris: #f5f5f7;
-  --fond-barre: rgba(255, 255, 255, 0.86);
-  --encre: #1d1d1f;
-  --texte: #424245;
-  --discret: #6e6e73;
-  --bleu: #0066cc;
-  --bleu-fonce: #0051a3;
-  --sur-bleu: #ffffff;
-  --trait: #d2d2d7;
-  --contour-image: rgba(0, 0, 0, 0.08);
-  /* Boutons : noir plein en mode clair, blanc plein en mode sombre */
-  --plein: #000000;
-  --vide: #ffffff;
+  --fond: #fbfdfc;
+  --fond-section: #eef5f1;
+  --encre: #07100f;
+  --texte: #2b3632;
+  --discret: #5b6964;
+  --accent: #00bc7c;
+  --accent-survol: #009a63;
+  --sur-accent: #07100f;
+  /* Le vert plein est trop clair pour du texte sur fond clair : les liens prennent une version foncée */
+  --lien: #007a52;
+  --trait: #d7e7e0;
+  --contour-image: rgba(7, 16, 15, 0.1);
+  --police: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --police-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   --largeur: 1080px;
   --marge: max(24px, calc((100% - var(--largeur)) / 2));
 }
 
 :root[data-theme="sombre"] {
-  --fond: #000000;
-  --fond-gris: #161617;
-  --fond-barre: rgba(22, 22, 23, 0.8);
-  --encre: #f5f5f7;
-  --texte: #d2d2d7;
-  --discret: #86868b;
-  --bleu: #2997ff;
-  --bleu-fonce: #5eb0ff;
-  --sur-bleu: #ffffff;
-  --trait: #333336;
-  --contour-image: rgba(255, 255, 255, 0.12);
-  --plein: #ffffff;
-  --vide: #000000;
+  --fond: #07100f;
+  --fond-section: #0e1614;
+  --encre: #fbfdfc;
+  --texte: #c4cfca;
+  --discret: #8b968f;
+  --accent-survol: #14d48f;
+  --lien: #14d48f;
+  --trait: #1f2c28;
+  --contour-image: rgba(255, 255, 255, 0.1);
 }
 
 * { box-sizing: border-box; }
@@ -43,7 +46,7 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--texte);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--police);
   font-size: 17px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -51,15 +54,14 @@ body {
 
 h1, h2, h3 {
   color: var(--encre);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   margin: 0;
 }
 
-h1 { font-size: 80px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.05; margin-bottom: 24px; }
-h2 { font-size: 56px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.07; margin-bottom: 20px; }
-h3 { font-size: 21px; font-weight: 600; margin-bottom: 12px; }
+h1 { font-size: 80px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; }
+h2 { font-size: 56px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.07; margin-bottom: 20px; }
+h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 12px; }
 
-a { color: var(--bleu); text-decoration: none; }
+a { color: var(--lien); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 img { display: block; max-width: 100%; height: auto; }
@@ -69,9 +71,7 @@ img { display: block; max-width: 100%; height: auto; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--fond-barre);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: var(--fond);
   border-bottom: 1px solid var(--trait);
 }
 
@@ -85,14 +85,14 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 24px;
 }
 
-.nom { color: var(--encre); font-weight: 600; font-size: 17px; white-space: nowrap; margin-right: auto; }
+.nom { color: var(--encre); font-weight: 700; font-size: 17px; white-space: nowrap; margin-right: auto; }
 .nom:hover { text-decoration: none; }
 
 .barre nav { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
 .barre nav::-webkit-scrollbar { display: none; }
-.barre nav a { color: var(--encre); font-size: 13px; white-space: nowrap; opacity: 0.8; }
+.barre nav a { color: var(--encre); font-size: 14px; white-space: nowrap; opacity: 0.75; }
 .barre nav a:hover { opacity: 1; text-decoration: none; }
-.barre nav a[aria-current="page"] { opacity: 1; font-weight: 600; }
+.barre nav a[aria-current="page"] { opacity: 1; font-weight: 700; }
 
 .bouton-theme {
   flex: none;
@@ -105,9 +105,9 @@ img { display: block; max-width: 100%; height: auto; }
   background: transparent;
   color: var(--encre);
   cursor: pointer;
-  transition: background-color 0.5s ease;
+  transition: background-color 0.15s ease;
 }
-.bouton-theme:hover { background: var(--fond-gris); }
+.bouton-theme:hover { background: var(--fond-section); }
 .bouton-theme svg { width: 18px; height: 18px; }
 .bouton-theme .soleil, [data-theme="sombre"] .bouton-theme .lune { display: none; }
 [data-theme="sombre"] .bouton-theme .soleil { display: block; }
@@ -128,28 +128,27 @@ img { display: block; max-width: 100%; height: auto; }
 
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 32px 0 0; }
 
-/* Bouton principal plein (noir en mode clair, blanc en mode sombre), le second à l'inverse ;
-   ils s'inversent au survol. Le contour garde le bouton visible quand sa couleur est celle du fond. */
+/* Bouton principal en vert plein ; le second en contour, qui se remplit d'encre au survol */
 .pilule {
   display: inline-block;
   padding: 12px 24px;
-  border-radius: 980px;
-  background: var(--plein);
-  color: var(--vide);
-  box-shadow: inset 0 0 0 1px var(--encre);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--sur-accent);
   font-size: 17px;
-  transition: background-color 0.5s ease, color 0.5s ease;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.pilule:hover { background: var(--vide); color: var(--plein); text-decoration: none; }
+.pilule:hover { background: var(--accent-survol); text-decoration: none; }
 
-.pilule-claire { background: var(--vide); color: var(--plein); }
-.pilule-claire:hover { background: var(--plein); color: var(--vide); }
+.pilule-claire { background: transparent; color: var(--encre); box-shadow: inset 0 0 0 1.5px var(--trait); }
+.pilule-claire:hover { background: var(--encre); color: var(--fond); box-shadow: inset 0 0 0 1.5px var(--encre); }
 
 .note { font-size: 14px; color: var(--discret); margin: 12px 0 0; }
 
 /* Sections de l'accueil */
 .section { padding: 112px var(--marge); scroll-margin-top: 52px; }
-.section-grise { background: var(--fond-gris); }
+.section-grise { background: var(--fond-section); }
 .section > h2 { text-align: center; margin-bottom: 40px; }
 #projets > h2 { margin-bottom: 20px; }
 
@@ -170,7 +169,7 @@ img { display: block; max-width: 100%; height: auto; }
   transition: transform 0.25s ease;
 }
 .tuile:hover img { transform: scale(1.015); }
-.tuile:hover h3 { color: var(--bleu); }
+.tuile:hover h3 { color: var(--lien); }
 
 .tuile h3 { font-size: 28px; margin-bottom: 8px; }
 .tuile-large h3 { font-size: 40px; }
@@ -178,7 +177,7 @@ img { display: block; max-width: 100%; height: auto; }
 .tuile-large p:not(.meta) { font-size: 21px; max-width: 760px; }
 .tuile .meta { margin-top: 8px; }
 
-.meta { font-size: 15px; color: var(--discret); }
+.meta { font-family: var(--police-mono); font-size: 13px; color: var(--discret); }
 
 /* À propos */
 .deux-colonnes { display: grid; grid-template-columns: 3fr 2fr; gap: 64px; align-items: start; }
@@ -202,13 +201,12 @@ img { display: block; max-width: 100%; height: auto; }
 .icones a { display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--encre); font-size: 15px; }
 .icones a:hover { text-decoration: none; }
 
-/* Comme le bouton « Appelez-moi » : plein, inversé au survol */
 .icones svg {
   width: 56px; height: 56px; padding: 15px; border-radius: 50%;
-  background: var(--plein); color: var(--vide); box-shadow: inset 0 0 0 1px var(--encre);
-  transition: background-color 0.5s ease, color 0.5s ease;
+  background: var(--encre); color: var(--fond);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.icones a:hover svg { background: var(--vide); color: var(--plein); }
+.icones a:hover svg { background: var(--accent); color: var(--sur-accent); }
 
 .signature { font-size: 13px; color: var(--discret); margin: 80px 0 0; }
 
@@ -231,7 +229,7 @@ img { display: block; max-width: 100%; height: auto; }
 .bloc ul { padding-left: 20px; margin: 0 0 16px; }
 .bloc li { margin-bottom: 10px; }
 
-.outils { color: var(--discret); }
+.outils { font-family: var(--police-mono); font-size: 14px; color: var(--discret); }
 
 .bloc figure { margin: 32px 0 40px; }
 .bloc figure img { width: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--contour-image); }
@@ -240,18 +238,11 @@ figcaption { margin-top: 10px; font-size: 14px; color: var(--discret); text-alig
 
 .bloc table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 16px; }
 .bloc th, .bloc td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--trait); vertical-align: top; }
-.bloc th { color: var(--encre); font-weight: 600; }
-.bloc td:last-child { color: var(--encre); }
+.bloc th { color: var(--encre); font-weight: 700; }
+.bloc td:last-child { color: var(--encre); font-family: var(--police-mono); font-size: 14px; }
 
 .suivant { text-align: center; padding: 48px 24px 96px; }
-.suivant a { font-size: 21px; font-weight: 600; }
-
-/* Coins continus façon Apple. Un squircle paraît moins arrondi qu'un arc de cercle
-   au même rayon, d'où un rayon plus grand. Sans support : coins arrondis classiques. */
-@supports (corner-shape: squircle) {
-  .capture img, .tuile img { border-radius: 28px; corner-shape: squircle; }
-  .bloc figure img { border-radius: 22px; corner-shape: squircle; }
-}
+.suivant a { font-size: 21px; font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -276,20 +267,4 @@ figcaption { margin-top: 10px; font-size: 14px; color: var(--discret); text-alig
   .intro-projet { padding: 48px 24px 40px; }
   .bloc h2 { font-size: 30px; }
   .bloc table { font-size: 15px; }
-}
-
-/* Cascade au défilement (voir cascade.js) : appliquée seulement quand le script tourne */
-.cascade-active .tuile,
-.cascade-active .savoir-faire li,
-.cascade-active .icones li,
-.cascade-active .bloc figure {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-/* :is() donne à cette règle plus de poids que celles du dessus, sinon les éléments restent cachés */
-.cascade-active :is(.tuile, .savoir-faire li, .icones li, .bloc figure).visible {
-  opacity: 1;
-  transform: none;
 }
