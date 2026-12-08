@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Richelieu Banide, développeur IA à Kinshasa</title>
-  <meta name="description" content="Les applications que Richelieu Banide a construites : CVBoost, Botala, Your Event, Bantu Moto École, IA DRH, Yetu Africa et Outfit AI.">
+  <meta name="description" content="Les applications que Richelieu Banide a construites : CVBoost, Botala, Your Event, Bantu Moto École, IA DRH et Yetu Africa, et ses projets en cours.">
   <meta name="color-scheme" content="light dark">
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
@@ -43,7 +43,7 @@
 
   <section class="section" id="projets">
     <h2>Mes projets</h2>
-    <p class="chapeau">Sept applications, de la plateforme en ligne au prototype. Chaque page détaille ce que j'ai construit et comment.</p>
+    <p class="chapeau">Six applications, de la plateforme en ligne au prototype. Chaque page détaille ce que j'ai construit et comment.</p>
 
     <div class="vedettes">
       <a class="vedette" id="cvboost" href="projets/cvboost.html">
@@ -98,13 +98,6 @@
           <span class="meta">JavaScript, Vite</span>
         </a>
       </li>
-      <li>
-        <a id="outfit" href="projets/outfit-ai.html">
-          <span class="autre-nom">Outfit AI</span>
-          <span class="autre-texte">Un styliste dans le navigateur : la webcam, une note, des conseils lus à voix haute.</span>
-          <span class="meta">FastAPI, API Claude</span>
-        </a>
-      </li>
     </ul>
   </section>
 
@@ -131,10 +124,22 @@
   <section class="section" id="en-ce-moment">
     <h2>En ce moment</h2>
     <div class="en-cours">
-      <h3>IA Greffier</h3>
-      <p>Un logiciel pour les cours et tribunaux de la RDC : il transcrit les audiences en direct à partir du micro ou de la table de mixage de la salle, puis génère le procès-verbal en Word, avec le logo du tribunal et la place pour les signatures.</p>
-      <p>Tout tourne sur l'ordinateur du greffier, sans internet : la transcription utilise Faster-Whisper en local, et aucune voix ni aucun texte ne sort de la salle. Le greffier peut corriger un nom propre pendant que l'enregistrement continue.</p>
-      <p class="meta">Où j'en suis : la transcription en direct et le procès-verbal fonctionnent sur mon ordinateur. Python, Flask-SocketIO, Faster-Whisper, python-docx.</p>
+      <article>
+        <h3>IA Greffier</h3>
+        <p>Un logiciel pour les cours et tribunaux de la RDC : il transcrit les audiences en direct à partir du micro ou de la table de mixage de la salle, puis génère le procès-verbal en Word, avec le logo du tribunal et la place pour les signatures.</p>
+        <p>Tout tourne sur l'ordinateur du greffier, sans internet : la transcription utilise Faster-Whisper en local, et aucune voix ni aucun texte ne sort de la salle. Le greffier peut corriger un nom propre pendant que l'enregistrement continue.</p>
+        <p class="meta">Où j'en suis : la transcription en direct et le procès-verbal fonctionnent sur mon ordinateur. Python, Flask-SocketIO, Faster-Whisper, python-docx.</p>
+      </article>
+      <article id="jarvis">
+        <h3>Jarvis</h3>
+        <p>Un assistant personnel qu'on commande à la voix. Selon la question, il répond avec Gemini pour aller vite ou avec Claude pour raisonner. Il cherche sur le web, ouvre des sites et des applications, et se souvient des échanges précédents.</p>
+        <p class="meta">Où j'en suis : la conversation à la voix, la recherche web et la mémoire fonctionnent sur mon ordinateur. Flask, Gemini, Claude, Web Speech API.</p>
+      </article>
+      <article id="outfit">
+        <h3>Outfit AI</h3>
+        <p>Un styliste dans le navigateur : on se place devant la webcam, on dit pour quelle occasion on s'habille, et l'application note la tenue, donne des conseils et les lit à voix haute.</p>
+        <p class="meta">Où j'en suis : c'est encore une maquette. <a href="projets/outfit-ai.html">Ce qui est déjà en place</a>. FastAPI, API Claude.</p>
+      </article>
     </div>
   </section>
 

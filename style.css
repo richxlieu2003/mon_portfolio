@@ -242,6 +242,8 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* En ce moment */
 .en-cours { max-width: 680px; }
+.en-cours article { scroll-margin-top: 76px; }
+.en-cours article + article { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--trait); }
 .en-cours h3 { font-size: 28px; }
 .en-cours p { margin: 0 0 16px; }
 /* « Où j'en suis » est une phrase : elle reste dans la police du texte */
