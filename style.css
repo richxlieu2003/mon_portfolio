@@ -194,6 +194,8 @@ img { display: block; max-width: 100%; height: auto; }
   scroll-margin-top: 76px;
 }
 .vedette:hover { text-decoration: none; }
+/* Une ligne sur deux, la capture passe à droite en gardant la colonne large */
+.vedette:nth-child(even) { grid-template-columns: 2fr 3fr; }
 .vedette:nth-child(even) img { order: 2; }
 
 .vedette img {
@@ -334,6 +336,7 @@ figcaption { margin-top: 10px; font-size: 14px; color: var(--discret); }
   .chapeau { font-size: 18px; margin-bottom: 48px; }
   .vedettes { gap: 56px; }
   .vedette { grid-template-columns: 1fr; gap: 20px; }
+  .vedette:nth-child(even) { grid-template-columns: 1fr; }
   .vedette:nth-child(even) img { order: 0; }
   .vedette h3 { font-size: 28px; }
   .titre-autres { margin-top: 72px; }
