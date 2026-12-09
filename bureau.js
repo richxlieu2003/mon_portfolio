@@ -7,8 +7,13 @@
   var menu = document.getElementById("menu-demarrer");
   var boutonDemarrer = document.querySelector(".demarrer");
   var telephone = window.matchMedia("(max-width: 700px)");
+  var mouvementLimite = window.matchMedia("(prefers-reduced-motion: reduce)");
   var plan = 10;
   var decalage = 0;
+
+  // Courbes d'animation : la fenêtre arrive vite et se pose en douceur, elle part en accélérant
+  var ENTREE = "cubic-bezier(0.2, 0.9, 0.25, 1)";
+  var SORTIE = "cubic-bezier(0.4, 0, 0.9, 0.55)";
 
   function fenetre(id) {
     return document.getElementById("fenetre-" + id);
@@ -34,7 +39,7 @@
 
   function fenetreDuDessus() {
     var visibles = Array.prototype.filter.call(document.querySelectorAll(".fenetre"), function (f) {
-      return !f.hidden && !f.classList.contains("reduite");
+      return !f.hidden && !f.classList.contains("reduite") && !f.classList.contains("en-sortie");
     });
     visibles.sort(function (a, b) { return Number(b.style.zIndex) - Number(a.style.zIndex); });
     return visibles[0] || null;
@@ -68,6 +73,59 @@
     f.style.top = Math.max(16, Math.min(hauteur - f.offsetHeight - 16, y)) + "px";
   }
 
+  // Le rectangle d'où part une fenêtre et où elle revient : l'image de l'icône, sinon l'élément lui-même
+  function rectDe(el) {
+    if (!el || !document.body.contains(el)) return null;
+    var visuel = el.querySelector && el.querySelector("img, svg");
+    var r = (visuel || el).getBoundingClientRect();
+    return r.width ? r : null;
+  }
+
+  // La transformation qui ramène la fenêtre à la taille et à la place de cette icône
+  function versIcone(f, source) {
+    if (!source) return "scale(0.92)";
+    var r = f.getBoundingClientRect();
+    var dx = source.left + source.width / 2 - (r.left + r.width / 2);
+    var dy = source.top + source.height / 2 - (r.top + r.height / 2);
+    var echelle = Math.max(0.04, Math.min(source.width / r.width, source.height / r.height));
+    return "translate(" + dx + "px, " + dy + "px) scale(" + echelle + ")";
+  }
+
+  function animer(f, images, duree, courbe, fin) {
+    if (f.animation) f.animation.cancel();
+    if (mouvementLimite.matches) {
+      // Visiteur qui limite les animations : un fondu très court, sans mouvement
+      images = images.map(function (i) { return { opacity: i.opacity === undefined ? 1 : i.opacity }; });
+      duree = 120;
+      courbe = "linear";
+    }
+    var animation = f.animate(images, { duration: duree, easing: courbe });
+    f.animation = animation;
+    animation.onfinish = function () {
+      f.animation = null;
+      if (fin) fin();
+    };
+  }
+
+  function entree(f, source) {
+    f.classList.remove("en-sortie");
+    animer(f, [
+      { transform: versIcone(f, source), opacity: 0 },
+      { transform: "none", opacity: 1 }
+    ], 300, ENTREE);
+  }
+
+  function sortie(f, cible, fin) {
+    f.classList.add("en-sortie");
+    animer(f, [
+      { transform: "none", opacity: 1 },
+      { transform: versIcone(f, cible), opacity: 0 }
+    ], 220, SORTIE, function () {
+      f.classList.remove("en-sortie");
+      fin();
+    });
+  }
+
   function ajouterTache(f) {
     var bouton = document.createElement("button");
     bouton.type = "button";
@@ -81,13 +139,15 @@
     bouton.addEventListener("click", function () {
       // Comme sur un vrai ordinateur : la fenêtre du dessus se réduit, une autre revient devant
       if (f === fenetreDuDessus()) reduire(f);
-      else { f.classList.remove("reduite"); premierPlan(f); }
+      else if (f.classList.contains("reduite")) { f.classList.remove("reduite"); premierPlan(f); entree(f, rectDe(bouton)); }
+      else premierPlan(f);
     });
     f.tache = bouton;
     taches.appendChild(bouton);
   }
 
-  function ouvrir(id, declencheur) {
+  // source : le rectangle de l'icône cliquée, mesuré avant que le menu Démarrer se referme
+  function ouvrir(id, declencheur, source) {
     var f = fenetre(id);
     if (!f) return false;
     if (f.hidden) {
@@ -95,9 +155,15 @@
       placer(f);
       f.querySelector(".fenetre-contenu").scrollTop = 0;
       ajouterTache(f);
+      premierPlan(f);
+      entree(f, source);
+    } else if (f.classList.contains("reduite") || f.classList.contains("en-sortie")) {
+      f.classList.remove("reduite");
+      premierPlan(f);
+      entree(f, source || rectDe(f.tache));
+    } else {
+      premierPlan(f);
     }
-    f.classList.remove("reduite");
-    premierPlan(f);
     if (declencheur) {
       f.declencheur = declencheur;
       f.querySelector(".fermer").focus({ preventScroll: true });
@@ -105,21 +171,37 @@
     return true;
   }
 
+  // Réduire : la fenêtre rétrécit vers sa case dans la barre des tâches
   function reduire(f) {
-    f.classList.add("reduite");
+    sortie(f, rectDe(f.tache), function () {
+      f.classList.add("reduite");
+      majTaches();
+    });
     majTaches();
   }
 
+  // Fermer : la fenêtre rétrécit vers l'icône qui l'a ouverte, puis disparaît
   function fermer(f) {
-    f.hidden = true;
-    f.classList.remove("reduite", "agrandie");
-    if (f.tache) { f.tache.remove(); f.tache = null; }
+    var retour = f.declencheur && document.body.contains(f.declencheur) ? f.declencheur : null;
+    sortie(f, rectDe(retour), function () {
+      f.hidden = true;
+      f.classList.remove("reduite", "agrandie");
+      if (f.tache) { f.tache.remove(); f.tache = null; }
+      majTaches();
+    });
     majTaches();
-    if (f.declencheur && document.body.contains(f.declencheur)) f.declencheur.focus({ preventScroll: true });
+    if (retour) retour.focus({ preventScroll: true });
   }
 
+  // Agrandir ou restaurer : la fenêtre passe en douceur de son ancienne taille à la nouvelle
   function basculerAgrandie(f) {
+    var avant = f.getBoundingClientRect();
     var agrandie = f.classList.toggle("agrandie");
+    var apres = f.getBoundingClientRect();
+    animer(f, [
+      { transformOrigin: "0 0", transform: "translate(" + (avant.left - apres.left) + "px, " + (avant.top - apres.top) + "px) scale(" + avant.width / apres.width + ", " + avant.height / apres.height + ")" },
+      { transformOrigin: "0 0", transform: "none" }
+    ], 260, ENTREE);
     f.querySelector(".agrandir").setAttribute("aria-label", (agrandie ? "Restaurer " : "Agrandir ") + f.querySelector(".fenetre-barre h2").textContent);
     premierPlan(f);
   }
@@ -142,9 +224,10 @@
 
     var lien = e.target.closest("[data-fenetre]");
     if (lien) {
+      var source = rectDe(lien);
       if (!menu.hidden) basculerMenu(false);
       var declencheur = lien.closest(".menu-demarrer") ? boutonDemarrer : lien;
-      if (ouvrir(lien.dataset.fenetre, declencheur)) e.preventDefault();
+      if (ouvrir(lien.dataset.fenetre, declencheur, source)) e.preventDefault();
       return;
     }
     if (!menu.hidden && e.target.closest(".menu-demarrer a")) basculerMenu(false);

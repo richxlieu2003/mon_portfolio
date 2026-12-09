@@ -142,6 +142,8 @@ body.bureau {
   pointer-events: auto;
 }
 .fenetre[hidden], .fenetre.reduite { display: none; }
+/* Pendant qu'elle rétrécit, une fenêtre ne réagit plus aux clics */
+.fenetre.en-sortie { pointer-events: none; }
 .fenetre-texte { width: min(620px, calc(100% - 32px)); }
 
 .fenetre.agrandie {
