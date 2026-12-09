@@ -94,6 +94,19 @@ img { display: block; max-width: 100%; height: auto; }
 .barre nav a:hover { opacity: 1; text-decoration: none; }
 .barre nav a[aria-current="page"] { opacity: 1; font-weight: 700; }
 
+/* Retour au faux bureau, visible même sur téléphone où le menu est masqué */
+.vers-bureau {
+  flex: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--trait);
+  color: var(--encre);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.vers-bureau:hover { box-shadow: inset 0 0 0 1.5px var(--encre); text-decoration: none; }
+
 .bouton-theme {
   flex: none;
   width: 34px;
